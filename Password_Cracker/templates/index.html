@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>🔐 Password Strength Checker</h1>
+                <p class="subtitle">Evaluate your password security in real-time</p>
+            </header>
+
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        placeholder="Enter your password..."
+                        autocomplete="off"
+                        aria-label="Password input"
+                    >
+                    <button id="toggleVisibility" class="toggle-btn" aria-label="Toggle password visibility">
+                        👁️
+                    </button>
+                </div>
+            </div>
+
+            <div id="results" class="results hidden">
+                <div class="strength-section">
+                    <div class="strength-header">
+                        <h2>Strength Rating</h2>
+                        <span id="strengthBadge" class="strength-badge"></span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                    <p id="strengthScore" class="strength-score"></p>
+                    <p id="explanation" class="explanation"></p>
+                </div>
+
+                <div class="brute-force-section">
+                    <h2>🛡️ Brute-Force Attack Estimation</h2>
+                    <div class="brute-force-info">
+                        <div class="info-item">
+                            <span class="label">Password Length:</span>
+                            <span id="passwordLength" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Character Set Size:</span>
+                            <span id="charSetSize" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Possible Combinations:</span>
+                            <span id="combinations" class="value">-</span>
+                        </div>
+                        <div class="info-item highlight">
+                            <span class="label">Estimated Crack Time:</span>
+                            <span id="crackTime" class="value">-</span>
+                        </div>
+                        <div class="info-note">
+                            <small>Assumption: Attacker speed of 10 billion guesses/second</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h2>📊 Character Analysis</h2>
+                    <div class="analysis-grid">
+                        <div class="analysis-item">
+                            <span class="analysis-icon" id="lowercaseIcon">❌</span>
+                            <span>Lowercase Letters</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-icon" id="uppercaseIcon">❌</span>
+                            <span>Uppercase Letters</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-icon" id="numbersIcon">❌</span>
+                            <span>Numbers</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-icon" id="specialIcon">❌</span>
+                            <span>Special Characters</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p class="disclaimer">
+                    🔒 Your password is never stored, logged, or transmitted to any external service.
+                    All analysis is performed locally on the server.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
